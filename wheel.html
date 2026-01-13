@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+body {
+  margin:0;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+  background:#000;
+}
+#wrapper {
+  position:relative;
+  width:400px;
+}
+#wheel {
+  width:100%;
+  transition: transform 4s ease-out;
+  cursor:pointer;
+}
+#pointer {
+  position:absolute;
+  top:-10px;
+  left:50%;
+  transform:translateX(-50%);
+  width:30px;
+}
+</style>
+</head>
+<body>
+
+<div id="wrapper">
+  <img id="wheel" src="wheel.png">
+  <img id="pointer" src="pointer.png">
+</div>
+
+<script>
+const wheel = document.getElementById("wheel");
+
+wheel.onclick = () => {
+  const rotation = Math.floor(Math.random() * 360) + 360 * 6;
+  wheel.style.transform = `rotate(${rotation}deg)`;
+};
+</script>
+
+</body>
+</html>
